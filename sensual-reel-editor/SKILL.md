@@ -110,13 +110,26 @@ Default to flat playback (`0.6x-1.0x`). Apply a velocity curve only when **all t
   - **Chromatic Aberration Pulse (`Bold / Moody` Bass Swells):** Subtle red/blue edge fringing at `~20%` intensity for `0.2s-0.3s`.
   - Avoid aggressive strobe flickers, harsh whip-pans, heavy RGB glitches, or 3D spins in soft/editorial scenes.
 
-### 6. Apply Intimate Low-Light Skin Finishing & Scene-Themed Typography
+### 6. Apply Intimate Low-Light Skin Finishing, Film Grain Rules & Scene-Themed Typography
 #### Intimate / Low-Light Finishing Preset
 - **Light Denoise First:** Smooth out dim bedroom, warm lamp, or neon sensor grain *before* grading.
 - **Lifted Shadows & Warm Highlights:** Lift blacks slightly so silhouettes retain curve detail; keep highlights warm and creamy (or cool moody blues depending on mood).
 - **Soft Halation / Glow:** Subtle bloom on skin highlights, backlit hair, and practical light edges.
 - **Sharpen Cap:** Cap **Sharpen at `+10% to +15%`** so skin texture stays natural and flattering rather than crunchy.
 - **Editorial Prompt Vocabulary:** Keep AI video editor prompts strictly editorial and descriptive—use *close-up curve framing*, *rear-angle silhouette*, *hip/waistline tracking*, *collarbone/neckline framing*, *lingering eye contact*, and *low-key shadow play*—to preserve clarity and avoid tripping editor safety filters.
+
+#### Film Grain Usage Rules (Optional — Do Not Apply by Default)
+Treat film grain as a problem-solver or deliberate vintage choice, never as a default on every reel:
+- **When to Use (at `5%-12%` opacity on a single top-level overlay):**
+  - Low-light or shadow-heavy scenes showing visible color banding/blocky gradients.
+  - Mixed-source edits combining crisp clips with softer `0.6x` slow-mo or `120%+` zoomed-in shots to unify texture.
+  - Overly sharp, clinical phone footage where skin needs subtle softening.
+  - Explicitly requested vintage, 35mm, or analog *Bold / Moody* aesthetics.
+- **When to Skip (0% grain):**
+  - Clean, well-lit *Editorial / Glamour* footage aiming for a crisp modern look.
+  - Clips that already carry heavy natural low-light sensor noise (adding grain compounds muddiness).
+  - High-key/minimalist bright scenes where cleanliness is the main appeal.
+- **Placement Rule:** When used, apply grain on one **top-level adjustment layer** spanning the timeline—never per-clip—so grain density stays uniform through cuts and velocity ramps.
 
 #### Scene-Themed Typography
 - **Font Pairing:** High-contrast editorial serif (*Playfair Display*, *Cormorant*, or *Didot*-style) paired with a thin lowercase sans-serif, `+6% to +10%` tracking, no boxed backgrounds.
@@ -139,8 +152,8 @@ Default to flat playback (`0.6x-1.0x`). Apply a velocity curve only when **all t
 
 ### 9. Generate Output Deliverables
 1. **Beat-Synced Timeline Table:** `Timestamp / Beat Density`, `Beat Type (VOC/B1/PERC/STOP/DROP)`, `Tease / Hold / Reveal Role`, `Clip Tag (L/M/H) & Apex Alignment`, `Tracking Gate / Anchor`, `Speed / Curve Gate`, `Transition (with Gate Reason)`, and `Lighting / Scene-Themed Text & Audio Cue`.
-2. **AI Video Editor Prompt:** One copy-paste plain-English prompt using clean editorial cinematography terminology and covering 9:16 framing, tease-and-reveal pacing, beat-density matching, apex alignment, stabilization, tracking anchors, `0.6x-0.75x` micro-slow-mo, breathing zoom, curve speed ramps (where qualified), transitions (with fallbacks), intimate low-light skin finishing, scene-aware typography, audio mix, and loop ending.
-3. **Quick Polish Check:** 2-3 fast adjustments (1-2 frame early beat alignment, apex landing on beat, smooth tracking with no background warp, curve speed limited to ~20%-30% of clips, sharpen capped at `+10%-15%`, safe-zone clearance, and platform compliance check).
+2. **AI Video Editor Prompt:** One copy-paste plain-English prompt using clean editorial cinematography terminology and covering 9:16 framing, tease-and-reveal pacing, beat-density matching, apex alignment, stabilization, tracking anchors, `0.6x-0.75x` micro-slow-mo, breathing zoom, curve speed ramps (where qualified), transitions (with fallbacks), intimate low-light skin finishing, conditional film grain (only if qualified), scene-aware typography, audio mix, and loop ending.
+3. **Quick Polish Check:** 2-3 fast adjustments (1-2 frame early beat alignment, apex landing on beat, smooth tracking with no background warp, curve speed limited to ~20%-30% of clips, sharpen capped at `+10%-15%`, grain applied only if needed on a single top-level layer, safe-zone clearance, and platform compliance check).
 4. **3-Line Publishing Pack:**
    - **Grid Cover Frame:** Best timestamp/frame to pick so it crops cleanly on the profile grid.
    - **Caption:** 1-line caption matching the reel's mood.
