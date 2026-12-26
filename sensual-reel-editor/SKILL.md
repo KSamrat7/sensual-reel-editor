@@ -1,6 +1,6 @@
 ---
 name: sensual-reel-editor
-description: Plan, structure, and prompt moody, beat-synced Instagram Reels focusing on editorial sensuality, boudoir-style aesthetics, and confident movement for consenting adult women. Use when the user asks to edit aesthetic, romantic, glamour, or sensual short-form videos synced to music using an AI video editor, including camera tracking, stabilization, keyframed focal pans, tease-and-reveal pacing, micro-slow-motion, breathing zoom, beat cut-out transitions, transition and tracking judgment, beat-density and beat-type clip matching, apex alignment, and scene-themed editorial typography.
+description: Plan, structure, and prompt moody, beat-synced Instagram Reels focusing on editorial sensuality, boudoir-style aesthetics, and confident movement for consenting adult women. Use when the user asks to edit aesthetic, romantic, glamour, or sensual short-form videos synced to music using an AI video editor, including camera tracking, stabilization, keyframed focal pans, tease-and-reveal pacing, micro-slow-motion, breathing zoom, curve speed judgment, beat cut-out transitions, transition and tracking judgment, beat-density and beat-type clip matching, apex alignment, and scene-themed editorial typography.
 ---
 
 # Sensual Reel Editor
@@ -11,7 +11,7 @@ Direct and structure moody, editorial vertical reels (9:16) for AI video editors
 
 - The user wants to edit boudoir, glamour, fashion, or sensual lifestyle footage into a 9:16 vertical reel.
 - The user provides a song, audio file, BPM, or mood and wants smooth, phrase-synced or beat-density-matched cuts.
-- The user asks for camera tracking, stabilization, keyframed focal pans, tease-and-reveal pacing, micro-slow-motion, breathing zoom, beat cut-out transitions, clip-to-beat matching, or scene-aware editorial captions and text overlays.
+- The user asks for camera tracking, stabilization, keyframed focal pans, tease-and-reveal pacing, micro-slow-motion, breathing zoom, curve speed velocity ramps, beat cut-out transitions, clip-to-beat matching, or scene-aware editorial captions and text overlays.
 - The user wants a structured edit plan, beat-sheet, or copy-paste prompt for an AI video editor.
 
 ## Steps
@@ -75,14 +75,25 @@ Evaluate every cut using these three gates before picking from the toolkit:
    - *Keyframed Pan:* Intentional travel between two focal areas (`cubic-in-out`).
    - *Skip:* Tripod-locked static shots and rapid `PERC` flashes under `0.5s`.
 
-### 4. Apply Stabilization, Camera Tracking, Micro-Slow-Mo & Breathing Zoom
-Stabilize handheld footage *before* applying any zoom, slow-motion, or pan keyframes:
+### 4. Apply Stabilization, Camera Tracking, Micro-Slow-Mo, Breathing Zoom & Curve Speed
+Stabilize handheld footage *before* applying any zoom, slow-motion, curve speed, or pan keyframes:
 - **Stabilization:** Moderate warp/optical-flow stabilization (`10%-15%` crop tolerance).
 - **Camera Tracking (when qualified by Gate 3):** Lock the virtual camera center onto one editorial anchor per shot (e.g., *eye-line/face*, *hip/waistline*, *collarbone/neckline*, or *rear-angle silhouette*) with smooth damping (`ease-in-out`).
 - **Micro-Slow-Mo on Reveals:** Drop hero clips to **`0.6x-0.75x` speed** (using optical flow for 30fps sources, or native 60fps) right as a turn, curve reveal, or gaze hits the frame so the viewer can linger on the motion.
 - **Breathing Zoom (`100%` -> `108%` -> `100%`):** On held `VOC` or `L` shots, apply a slow `cubic-in-out` push-in/pull-back synced to the beat swell so static posing feels alive and intimate.
 - **Keyframed Push-In:** Scale `100%` -> `118%-130%` centered on the target anchor (`cubic-in-out` over 2-4 beats).
 - **Keyframed Vertical Pan Sweep:** Pan smoothly along the Y-axis toward the shoulders or face (or vice versa) synced to a vocal swell or bass pad.
+
+#### Curve Speed Judgment Gate (Use Selectively — ~20%-30% of Clips)
+Default to flat playback (`0.6x-1.0x`). Apply a velocity curve only when **all three gates** pass:
+1. **Motion-Eligibility Gate:** The clip contains clear physical travel (turn, stride, hair flip, fabric movement, posture shift). Skip on stillness, breathing, blinking, or lingering eye contact.
+2. **Footage-Quality Gate:** Use deep dips (`0.4x-0.55x`) only on clean 60fps+ footage. On 30fps or dim low-light clips, cap slow-mo dips at `0.6x-0.7x` with optical flow to avoid ghosting or warped skin edges.
+3. **Tease & Reveal Shape Gate:**
+   - **Flash In (`2.5x-3.5x` -> `0.6x-0.75x`, `cubic-out`):** Entering a `DROP` hero reveal so motion snaps on the beat and settles slowly into the frame.
+   - **Flash Out (`0.8x` -> `2.5x-3.5x`, `cubic-in`):** Exiting a Tease clip to accelerate momentum into the cut.
+   - **Bullet / Hero (`2.0x` -> `0.45x-0.6x` -> `2.0x`):** Max **1 per reel** on the peak `DROP` reveal apex.
+   - **Montage (`1.3x` -> `0.7x` -> `1.3x`):** Optional gentle wave on 2-4 beat medium-groove walking or swaying shots.
+   - **Skip (Flat Speed):** All `VOC` eye-contact holds, `STOP` freezes, and rapid `PERC` flashes under `0.5s`.
 
 ### 5. Apply Cut Timing & Editorial Transitions Toolkit
 - **Timing Accuracy:** Place cuts `1-2 frames` before the beat transient.
@@ -120,16 +131,16 @@ Stabilize handheld footage *before* applying any zoom, slow-motion, or pan keyfr
 - **No subject masking / rotoscoping:** Swap *Beat Cut-Out* for a tight `0.2s` zoom-cut (`115%` -> `100%` `ease-out`) + `30%-40%` soft exposure lift; swap behind-subject text for clean negative-space foreground text.
 - **No camera tracking:** Use a gentle keyframed position pan (`cubic-in-out`) plus `105%-115%` slight scale-in so the focal point stays centered without black edges.
 - **No HSL color wheels:** Use warm highlight tint + slightly cooled shadow tint (`Temperature` / `Tint` offset).
-- **No custom `cubic-in-out` bezier curves:** Use the editor's native `Ease In/Out` or `Smooth` interpolation.
+- **No custom `cubic-in-out` bezier curves or velocity graphs:** Use the editor's native `Ease In/Out` or `Smooth` interpolation, or stepped flat speeds (`0.65x-1.0x`).
 
 ### 8. Audio Mix & Export Specs
 - **Audio Mix:** Keep the music bed peaking around `-6 dB to -8 dB`. Tuck risers/whooshes at `-10 dB to -12 dB`. Duck music smoothly during breath or ambient moments rather than abruptly muting.
 - **Export Guardrails:** `1080x1920` (9:16), `30fps` (or `60fps` only when heavy slow-mo is present), `H.264`, `~15-20 Mbps` bitrate, and no double-sharpening on export.
 
 ### 9. Generate Output Deliverables
-1. **Beat-Synced Timeline Table:** `Timestamp / Beat Density`, `Beat Type (VOC/B1/PERC/STOP/DROP)`, `Tease / Hold / Reveal Role`, `Clip Tag (L/M/H) & Apex Alignment`, `Tracking Gate / Anchor`, `Transition (with Gate Reason)`, and `Lighting / Scene-Themed Text & Audio Cue`.
-2. **AI Video Editor Prompt:** One copy-paste plain-English prompt using clean editorial cinematography terminology and covering 9:16 framing, tease-and-reveal pacing, beat-density matching, apex alignment, stabilization, tracking anchors, `0.6x-0.75x` micro-slow-mo, breathing zoom, transitions (with fallbacks), intimate low-light skin finishing, scene-aware typography, audio mix, and loop ending.
-3. **Quick Polish Check:** 2-3 fast adjustments (1-2 frame early beat alignment, apex landing on beat, smooth tracking with no background warp, sharpen capped at `+10%-15%`, safe-zone clearance, and platform compliance check).
+1. **Beat-Synced Timeline Table:** `Timestamp / Beat Density`, `Beat Type (VOC/B1/PERC/STOP/DROP)`, `Tease / Hold / Reveal Role`, `Clip Tag (L/M/H) & Apex Alignment`, `Tracking Gate / Anchor`, `Speed / Curve Gate`, `Transition (with Gate Reason)`, and `Lighting / Scene-Themed Text & Audio Cue`.
+2. **AI Video Editor Prompt:** One copy-paste plain-English prompt using clean editorial cinematography terminology and covering 9:16 framing, tease-and-reveal pacing, beat-density matching, apex alignment, stabilization, tracking anchors, `0.6x-0.75x` micro-slow-mo, breathing zoom, curve speed ramps (where qualified), transitions (with fallbacks), intimate low-light skin finishing, scene-aware typography, audio mix, and loop ending.
+3. **Quick Polish Check:** 2-3 fast adjustments (1-2 frame early beat alignment, apex landing on beat, smooth tracking with no background warp, curve speed limited to ~20%-30% of clips, sharpen capped at `+10%-15%`, safe-zone clearance, and platform compliance check).
 4. **3-Line Publishing Pack:**
    - **Grid Cover Frame:** Best timestamp/frame to pick so it crops cleanly on the profile grid.
    - **Caption:** 1-line caption matching the reel's mood.
