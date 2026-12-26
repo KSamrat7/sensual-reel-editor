@@ -1,6 +1,6 @@
 ---
 name: sensual-reel-editor
-description: Plan, structure, and prompt moody, beat-synced Instagram Reels focusing on editorial sensuality, boudoir-style aesthetics, and confident movement for consenting adult women. Use when the user asks to edit aesthetic, romantic, glamour, or sensual short-form videos synced to music using an AI video editor, including camera tracking, stabilization, keyframed focal pans, beat cut-out transitions, beat-density and beat-type clip matching, apex alignment, and scene-themed editorial typography.
+description: Plan, structure, and prompt moody, beat-synced Instagram Reels focusing on editorial sensuality, boudoir-style aesthetics, and confident movement for consenting adult women. Use when the user asks to edit aesthetic, romantic, glamour, or sensual short-form videos synced to music using an AI video editor, including camera tracking, stabilization, keyframed focal pans, beat cut-out transitions, transition and tracking judgment, beat-density and beat-type clip matching, apex alignment, and scene-themed editorial typography.
 ---
 
 # Sensual Reel Editor
@@ -52,23 +52,47 @@ Do not assume every song starts slow and builds to a drop. Use a three-part deci
 2. Identify the clip's **action apex** (eye contact locking in, hair turn completing, hip/glute or chest reveal hitting, footstep landing).
 3. Trim **backward** from that apex so it starts on the previous beat and the apex lands directly on the target beat.
 
-### 3. Apply Stabilization, Camera Tracking & Keyframed Motion
-Stabilize handheld footage before applying any zoom or pan keyframes:
+### 3. Transition & Tracking Judgment Engine (Clip A -> Cut -> Clip B)
+Never apply a transition or tracking blindly. Evaluate every cut using these three gates before picking from the toolkit:
+
+1. **Context Gate (Why are we cutting here?):**
+   - *Same scene / continuous action:* Use a **Hard Cut** (1-2 frames early).
+   - *Same mood / new angle:* Use a **J-Cut / L-Cut** or subtle **Pull In / Out**.
+   - *New scene / lighting / outfit:* Use a **Bridge Transition** (*Luma Fade*, *Blur In / Out*, *Glare Sweep*, or *Film Burn*).
+   - *Phase shift (Intro -> Drop / Peak Reveal):* Use one **Hero Impact Transition** (*Beat Cut-Out*, *2-frame soft White Flash*, or *Chromatic Aberration Pulse at 20%*).
+2. **Vector & Light Match Gate:**
+   - Match outgoing movement direction of Clip A to incoming direction of Clip B before using a *Pull In / Out*.
+   - Use *Luma Fade* or *Glare Sweep* only when Clip A and Clip B share strong highlights or clear dark-to-light contrast.
+   - Never place slow transitions (`0.3s+` *Blur*, *Luma Fade*, *Film Burn*) on rapid `PERC` beats (`0.2s-0.45s`).
+3. **Camera Tracking Gate:**
+   - *Track:* Handheld clips, off-center movement, or `118%-130%` digital punch-ins (lock to 1 anchor per shot).
+   - *Keyframed Pan:* Intentional travel between two focal areas (`cubic-in-out`).
+   - *Skip:* Tripod-locked static shots and rapid `PERC` flashes under `0.5s`.
+
+### 4. Apply Stabilization, Camera Tracking & Keyframed Motion
+Stabilize handheld footage *before* applying any zoom or pan keyframes:
 - **Stabilization:** Moderate warp/optical-flow stabilization (`10%-15%` crop tolerance).
-- **Camera Tracking:** Lock the virtual camera center onto one anchor point per shot (`face`, `waist`, `hips/glutes`, `chest`, or `thighs`) with smooth damping (`ease-in-out`).
+- **Camera Tracking (when qualified by Gate 3):** Lock the virtual camera center onto one anchor point per shot (`face`, `waist`, `hips/glutes`, `chest`, or `thighs`) with smooth damping (`ease-in-out`).
 - **Keyframed Push-In:** Scale `100%` -> `118%-130%` centered on the target area (`cubic-in-out` over 2-4 beats).
 - **Keyframed Vertical Pan Sweep:** Pan smoothly along the Y-axis toward the chest or face (or vice versa) synced to a vocal swell or bass pad.
 
-### 4. Apply Cut Timing, Beat Cut-Out Transitions & Restraint Rules
+### 5. Apply Cut Timing & Editorial Transitions Toolkit
 - **Timing Accuracy:** Place cuts `1-2 frames` before the beat transient.
 - **Motion Matching:** Match movement direction across consecutive cuts.
-- **80/20 Cut Hierarchy:** Clean hard cuts for ~80% of the timeline; **1-3 styled transitions** total per 25-30s reel:
-  - **Beat Cut-Out Transition (Peak / Bass Drop):** Auto-mask/rotoscope subject silhouette on the beat hit over a darkened/blurred previous frame, snapping the full background in `0.2s-0.35s` later.
-  - **Luma Fade (`0.35s-0.5s`):** Intros and mood shifts so warm highlights bleed gently into the next shot.
-  - **Soft Film Burn (`0.3s-0.5s`, `Screen` blend mode at `50%-70%` opacity):** Subtle light leak between scenes or heading into the outro.
+- **80/20 Cut Hierarchy:** Clean hard cuts for ~80% of the timeline; **1-3 styled transitions** total per 25-30s reel selected via the Judgment Engine:
+  - **Beat Cut-Out Transition (`DROP` / Peak Reveal):** Auto-mask/rotoscope subject silhouette on the beat hit over a darkened/blurred previous frame, snapping the full background in `0.2s-0.35s` later.
+  - **Luma Fade (`0.35s-0.5s`, `VOC` / Mood Shifts):** Warm highlights bleed gently into the next shot.
+  - **Blur In / Out (`0.3s`, `VOC` / Intro -> Verse):** Keyframed blur (`0%` -> `60%` out, `60%` -> `0%` in) or feathered lens-blur transition.
+  - **J-Cut / L-Cut (Storytelling / Loops):** Incoming ambient audio (breath, footsteps, fabric) leads `0.3s-0.5s` before the video cut (**J-Cut**), or outgoing audio trails smoothly (**L-Cut**).
+  - **Pull In / Pull Out (`0.25s-0.35s`, `B1` / Pose Resets):** Keyframe scale `100%` -> `115%` (`ease-in`) out of Clip A and `85%` -> `100%` (`ease-out`) into Clip B with subtle motion blur.
+  - **Glare / Lens Flare Sweep (`0.25s-0.35s`, Lighting/Outfit Shifts):** Horizontal light glare (`Screen` or `Add` blend mode) peaking on the cut frame.
+  - **Soft Film Burn (`0.3s-0.5s`, `Screen` blend mode at `50%-70%` opacity):** Subtle warm light leak between scenes or heading into the outro.
+  - **2-Frame Soft White Flash (`PERC` / `DROP` Reset):** Pure white flash at `70%-90%` opacity for `2 frames` (`~0.06s` at 30fps) directly on the cut.
+  - **Chromatic Aberration Pulse (`Bold / Moody` Bass Swells):** Subtle red/blue edge fringing at `~20%` intensity for `0.2s-0.3s`.
+  - Avoid aggressive strobe flickers, harsh whip-pans, heavy RGB glitches, or 3D spins in soft/editorial scenes.
 
-### 5. Apply Color Grading & Scene-Themed Typography
-- **Color Grading:** Warm golden highlights or cool moody blues depending on mood, lifted blacks, subtle film grain, slight halation/glow, and natural skin tones. Cap Sharpen at `+20%` on sharp phone footage.
+### 6. Apply Color Grading & Scene-Themed Typography
+- **Color Grading:** Warm golden highlights or cool moody blues depending on mood, lifted blacks, subtle film grain, slight halation/glow, and natural skin tones. When footage looks flat or hazy, apply a gentle teal-and-orange base (Brightness `+5% to +8%`, Contrast `+10%`, Saturation `+15%`, mild background cool vs. warm skin separation). Cap Sharpen at `+20%` on sharp phone footage.
 - **Font Pairing:** High-contrast editorial serif (*Playfair Display*, *Cormorant*, or *Didot*-style) paired with a thin lowercase sans-serif, `+6% to +10%` tracking, no boxed backgrounds.
 - **Scene-Aware Caption Theming:**
   - *High-contrast / bright scenes:* Dark charcoal (`#1A1A1A`) or crisp white with a soft drop shadow (`20%-35%` opacity, wide blur).
@@ -77,17 +101,18 @@ Stabilize handheld footage before applying any zoom or pan keyframes:
 - **Dynamic Placement & Safe-Zone Lock:** Place text in negative space opposite the subject (`~15%` from top, `~22%` from bottom, `~12%` from right edge).
 - **Text Effects & Animations:** Soft glow/halation, mask reveal synced to camera motion, or behind-subject depth overlay (`15%-25%` opacity anchor word). Animate with `0.5s-0.7s` opacity dissolve + `10px-14px` upward drift (`cubic-in-out`). Hold opacity at `80%-85%`.
 
-### 6. AI-Editor Fallback Matrix
+### 7. AI-Editor Fallback Matrix
 - **No subject masking / rotoscoping:** Swap *Beat Cut-Out* for a tight `0.2s` zoom-cut (`115%` -> `100%` `ease-out`) + `30%-40%` soft exposure lift; swap behind-subject text for clean negative-space foreground text.
+- **No camera tracking:** Use a gentle keyframed position pan (`cubic-in-out`) plus `105%-115%` slight scale-in so the focal point stays centered without black edges.
 - **No HSL color wheels:** Use warm highlight tint + slightly cooled shadow tint (`Temperature` / `Tint` offset).
 - **No custom `cubic-in-out` bezier curves:** Use the editor's native `Ease In/Out` or `Smooth` interpolation.
 
-### 7. Audio Mix & Export Specs
+### 8. Audio Mix & Export Specs
 - **Audio Mix:** Keep the music bed peaking around `-6 dB to -8 dB`. Tuck risers/whooshes at `-10 dB to -12 dB`. Duck music smoothly during breath or ambient moments rather than abruptly muting.
 - **Instagram Export Guardrails:** `1080x1920` (9:16), `30fps` (or `60fps` only when heavy slow-mo is present), `H.264`, `~15-20 Mbps` bitrate, and no double-sharpening on export.
 
-### 8. Generate Output Deliverables
-1. **Beat-Synced Timeline Table:** `Timestamp / Beat Density`, `Beat Type`, `Clip Tag (L/M/H) & Apex Alignment`, `Focal Point & Tracking Anchor`, `Motion / Transition`, and `Lighting / Scene-Themed Text & Audio Cue`.
+### 9. Generate Output Deliverables
+1. **Beat-Synced Timeline Table:** `Timestamp / Beat Density`, `Beat Type`, `Clip Tag (L/M/H) & Apex Alignment`, `Tracking Gate / Anchor`, `Transition (with Gate Reason)`, and `Lighting / Scene-Themed Text & Audio Cue`.
 2. **AI Video Editor Prompt:** One copy-paste plain-English prompt covering 9:16 framing, beat-density matching, apex alignment, stabilization, tracking anchors, transitions (with fallbacks), color grading, scene-aware typography, audio mix, and loop ending.
 3. **Quick Polish Check:** 2-3 fast adjustments (1-2 frame early beat alignment, apex landing on beat, smooth tracking with no background warp, safe-zone clearance, Instagram guideline check).
 4. **3-Line Publishing Pack:**
